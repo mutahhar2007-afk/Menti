@@ -1,4 +1,4 @@
-const CACHE_NAME = 'menti-professional-v14';
+const CACHE_NAME = 'menti-professional-v15';
 const APP_SHELL = [
     './',
     './index.html',

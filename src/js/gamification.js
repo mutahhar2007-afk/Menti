@@ -10,13 +10,14 @@ export const pointsPerCompletion = (store = getStore()) =>
     isVip(store) ? VIP_POINTS_PER_COMPLETION : POINTS_PER_COMPLETION;
 
 export const BADGES = [
-    { id: 'first-step', name: 'First Step', points: 50, icon: '&#127793;' },
-    { id: 'steady-spark', name: 'Steady Spark', points: 200, icon: '&#10024;' },
-    { id: 'week-winner', name: 'Week Winner', points: 500, icon: '&#128293;' },
-    { id: 'habit-hero', name: 'Habit Hero', points: 1000, icon: '&#128170;' },
-    { id: 'garden-keeper', name: 'Garden Keeper', points: 2500, icon: '&#129716;' },
-    { id: 'focus-master', name: 'Focus Master', points: 5000, icon: '&#127919;' },
-    { id: 'legend', name: 'Menti Legend', points: 10000, icon: '&#127942;' },
+    { id: 'first-step', name: 'First Step', points: 100, icon: '&#127793;' },
+    { id: 'steady-spark', name: 'Steady Spark', points: 1000, icon: '&#10024;' },
+    { id: 'week-winner', name: 'Week Winner', points: 3000, icon: '&#128293;' },
+    { id: 'habit-hero', name: 'Habit Hero', points: 7000, icon: '&#128170;' },
+    { id: 'garden-keeper', name: 'Garden Keeper', points: 12000, icon: '&#129716;' },
+    { id: 'focus-master', name: 'Focus Master', points: 20000, icon: '&#127919;' },
+    { id: 'trail-blazer', name: 'Trail Blazer', points: 30000, icon: '&#128171;' },
+    { id: 'legend', name: 'Menti Legend', points: 45000, icon: '&#127942;' },
     { id: 'cosmic-mentor', name: 'Cosmic Mentor', points: 60000, icon: '&#127775;' }
 ];
 

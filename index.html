@@ -526,6 +526,9 @@
     </div>
 
     <script type="module" src="src/js/app.js"></script>
+    <script nomodule>
+        document.body.innerHTML = '<div style="font-family:sans-serif;max-width:340px;margin:60px auto;text-align:center;color:#333;padding:24px"><h2 style="color:#FF4D6D">Please update your browser</h2><p>Menti needs a modern browser. Open it in an up-to-date Chrome, Safari, Firefox, or Edge and you\'re good to grow. 🌱</p></div>';
+    </script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

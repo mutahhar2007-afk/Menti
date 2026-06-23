@@ -256,6 +256,7 @@ body[data-theme="midnight-elite"] #theme-decor::after { background-image: url('.
     width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; padding: 9px;
     background: linear-gradient(135deg, var(--accent), var(--accent-dark));
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,.18);
     box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
