@@ -1,4 +1,4 @@
-const CACHE_NAME = 'menti-professional-v13';
+const CACHE_NAME = 'menti-professional-v14';
 const APP_SHELL = [
     './',
     './index.html',
@@ -25,7 +25,9 @@ const APP_SHELL = [
     './src/assets/avatars/master.svg',
     './src/assets/avatars/zen.svg',
     './src/assets/avatars/executive.svg',
-    './src/assets/avatars/coach.svg'
+    './src/assets/avatars/coach.svg',
+    './src/assets/avatars/gender-male.svg',
+    './src/assets/avatars/gender-female.svg'
 ];
 
 self.addEventListener('install', (event) => {

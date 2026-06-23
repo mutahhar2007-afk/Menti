@@ -27,7 +27,7 @@ const DEFAULT_STORE = {
         weeklyBonusClaimedAt: ''
     },
     settings: {
-        theme: 'energy',
+        theme: 'garden',
         notificationsEnabled: false
     },
     habits: [],

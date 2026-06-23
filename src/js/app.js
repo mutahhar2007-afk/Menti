@@ -37,7 +37,7 @@ const companionArt = (id) => CHARACTER_ART[id] || CHARACTER_ART.buddy;
 const AVATAR_GENDER = { buddy: 'neutral', wise: 'male', elder: 'female', lady: 'female', master: 'male', zen: 'male', executive: 'male', coach: 'male' };
 const genderRank = (id, want) => { const g = AVATAR_GENDER[id] || 'neutral'; return g === want ? 0 : g === 'neutral' ? 1 : 2; };
 
-const PHOTO_EMOJIS = ['😀','😎','🤓','🥳','🧑','👩','👨','🧔','👴','👵','🧕','👮','🕵️','💂','🦸','🦹','🧙','🧛','🧚','🦊','🐯','🦁','🐼','🐨','🐶','🐱','🐵','🦉','🦅','🦄','🐲','🐺','🌟','🔥','🌈','🌻','🌵','🍀','⚡','💎','🚀','🏆','🎯','🎨','📚','🧘','🏃','💪','☕','🎸','⚽','🏀','🎮','🎧','✨','❤️','🌙','☀️'];
+const PHOTO_EMOJIS = ['🌸','🌺','🌻','🌷','🌹','🌼','💐','🪷','🪻','🌿','🍀','🌱','🪴','🌳','🌲','🌴','🌵','🍃','🌾','🦋','🐝','🌈','🌞','🌙','⭐','✨','😀','😎','🤓','🥳','🧑','👩','👨','🧔','👴','👵','🧕','🦸','🧙','🦊','🐯','🦁','🐼','🐨','🐶','🐱','🦉','🦄','🔥','💎','🚀','🏆','🎯','🎨','🧘','💪','☕','❤️'];
 
 function userPhotoHtml(store) {
     const p = store.user.photo;
@@ -82,7 +82,7 @@ const emojiRules = [
     { keys: ['code', 'program'], icon: '💻' },
     { keys: ['work', 'focus', 'deep'], icon: '🎯' }
 ];
-const emojiBank = ['✨', '🌱', '💧', '📖', '🏃', '💪', '🧘', '😴', '🚫', '🪴', '🎯', '🔥', '💰', '🧹', '🎵', '☕', '💡', '🏆', '🌟', '✍️', '💻', '🗣️', '🥗', '🚶'];
+const emojiBank = ['🌱', '🌻', '🌸', '🌷', '🪴', '🌿', '🍀', '🌳', '💧', '📖', '🏃', '💪', '🧘', '😴', '🚫', '🎯', '🔥', '💰', '🧹', '🎵', '☕', '💡', '🏆', '✍️', '💻', '🗣️', '🥗', '🚶'];
 
 const suggestEmoji = (text) => {
     const lower = String(text).toLowerCase();
@@ -1146,7 +1146,6 @@ function bindAvatarPicker() {
     $$('#avatar-picker .ptab').forEach(b => b.addEventListener('click', () => switchPtab(b.dataset.tab)));
     $('#ptab-avatars').addEventListener('click', pickPhoto);
     $('#ptab-emoji').addEventListener('click', pickPhoto);
-    $('#photo-file').addEventListener('change', onPhotoFile);
 }
 function openAvatarPicker() {
     const cur = getStore().user.photo;
@@ -1158,15 +1157,7 @@ function openAvatarPicker() {
 function closeAvatarPicker() { $('#avatar-picker').classList.remove('active'); }
 function switchPtab(t) {
     $$('#avatar-picker .ptab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-    ['avatars', 'emoji', 'upload'].forEach(p => { const el = $('#ptab-' + p); if (el) el.hidden = p !== t; });
+    ['avatars', 'emoji'].forEach(p => { const el = $('#ptab-' + p); if (el) el.hidden = p !== t; });
 }
 function pickPhoto(e) { const b = e.target.closest('[data-photo]'); if (b) setPhoto(b.dataset.photo); }
 function setPhoto(v) { updateUser({ photo: v }); renderProfile(); closeAvatarPicker(); }
-function onPhotoFile(e) {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    if (f.size > 1.5 * 1024 * 1024) { alert('Please choose an image under 1.5 MB.'); return; }
-    const r = new FileReader();
-    r.onload = () => setPhoto(r.result);
-    r.readAsDataURL(f);
-}

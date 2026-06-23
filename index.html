@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="src/styles/main.css">
     <link rel="stylesheet" href="src/styles/components.css">
 </head>
-<body data-theme="energy">
+<body data-theme="garden">
     <div id="app-container">
         <div id="theme-decor" aria-hidden="true"></div>
 
@@ -445,19 +445,11 @@
             <div class="modal-content">
                 <h2 id="avatar-picker-title">Choose your picture</h2>
                 <div class="picker-tabs">
-                    <button type="button" class="ptab active" data-tab="avatars">Avatars</button>
+                    <button type="button" class="ptab active" data-tab="avatars">Companions</button>
                     <button type="button" class="ptab" data-tab="emoji">Emoji</button>
-                    <button type="button" class="ptab" data-tab="upload">Upload</button>
                 </div>
                 <div id="ptab-avatars" class="ptab-panel"></div>
                 <div id="ptab-emoji" class="ptab-panel emoji-pick" hidden></div>
-                <div id="ptab-upload" class="ptab-panel" hidden>
-                    <label class="upload-box">
-                        <input type="file" id="photo-file" accept="image/*" hidden>
-                        <span>📷 Tap to upload a photo</span>
-                        <small>Stored privately on your device</small>
-                    </label>
-                </div>
                 <button type="button" id="avatar-picker-close" class="btn btn-secondary">Close</button>
             </div>
         </div>

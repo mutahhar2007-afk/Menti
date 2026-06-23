@@ -19,9 +19,9 @@ export const CHARACTER_ART = {
     coach: charImg('coach')
 };
 
-// gender-selection avatars (match the free default mentor for each)
-export const AVATAR_BOY = charImg('wise');
-export const AVATAR_GIRL = charImg('elder');
+// gender-selection portraits (dedicated, larger, impressive)
+export const AVATAR_BOY = `<img class="char-img" src="src/assets/avatars/gender-male.svg" alt="" draggable="false">`;
+export const AVATAR_GIRL = `<img class="char-img" src="src/assets/avatars/gender-female.svg" alt="" draggable="false">`;
 
 /* ----- onboarding artwork (clean, minimal, professional inline SVG) ----- */
 export const ART_GROWTH = `
