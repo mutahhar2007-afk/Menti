@@ -21,7 +21,7 @@ import {
     redeemPromoCode,
     dayPassRemaining
 } from './store.js';
-import { replaceStore } from './store.js';
+import { replaceStore, loginAccount } from './store.js';
 import { updatePointsAndLevel, BADGES, pointsPerCompletion } from './gamification.js';
 import { createHabitCard } from './components/HabitCard.js';
 import { createCalendarHeader } from './components/CalendarHeader.js';
@@ -245,8 +245,8 @@ function injectArt() {
     set('.ob-slide[data-slide="0"] .ob-illu', ART_GROWTH);
     set('.ob-slide[data-slide="1"] .ob-illu', ART_PROGRESS);
     set('.ob-slide[data-slide="2"] .ob-illu', ART_HABITS);
-    set('.gender-card[data-gender="masculine"] .gc-illu', AVATAR_BOY);
-    set('.gender-card[data-gender="feminine"] .gc-illu', AVATAR_GIRL);
+    set('.gender-card[data-gender="male"] .gc-illu', AVATAR_BOY);
+    set('.gender-card[data-gender="female"] .gc-illu', AVATAR_GIRL);
     set('.brand-logo', BRAND_MARK);
     Object.keys(NAV_ICONS).forEach(t => set(`.nav-btn[data-target="${t}"] .nav-icon`, NAV_ICONS[t]));
 }
@@ -260,29 +260,29 @@ function bindSetup() {
     $('#ob-create').addEventListener('click', async () => {
         const email = sanitizeInput($('#ob-email').value, 100);
         const password = $('#ob-password').value;
-        if (!email || password.length < 6) { obAuthNote('Enter an email and a 6+ character password.'); return; }
         obAuthNote('Creating account…');
-        const r = await signUp(email, password);
+        const r = await registerAccount({ email, password });
         if (!r.ok) { obAuthNote('✗ ' + r.message); return; }
         $('#ob-password').value = '';
-        obAuthNote(r.needsConfirm ? '📧 Check your email to confirm, then Log In. (You can continue as guest now.)' : '✓ Account created!');
-        if (!r.needsConfirm) goToSlide(4);
+        obAuthNote('✓ Account created! Continue setup below.');
+        goToSlide(4);
     });
     $('#ob-login').addEventListener('click', async () => {
         const email = sanitizeInput($('#ob-email').value, 100);
         const password = $('#ob-password').value;
         if (!email || !password) { obAuthNote('Enter your email and password.'); return; }
         obAuthNote('Signing in…');
-        const r = await signIn(email, password);
+        const r = await loginAccount({ email, password });
         if (!r.ok) { obAuthNote('✗ ' + r.message); return; }
         $('#ob-password').value = '';
         obAuthNote('✓ Signed in!');
-        if (!getStore().user.setupComplete) goToSlide(4);   // returning users jump straight to the dashboard via sync
+        if (getStore().user.setupComplete) { showChrome(true); showView('dashboard-view'); renderApp(); }
+        else goToSlide(4);
     });
     $('#ob-google').addEventListener('click', async () => {
         obAuthNote('Opening Google…');
         const r = await signInWithGoogle();
-        if (!r.ok) obAuthNote('✗ ' + r.message + ' (See GOOGLE-LOGIN-SETUP.md)');
+        if (!r.ok) obAuthNote('✗ ' + r.message + ' (Google needs one-time setup — see GOOGLE-LOGIN-SETUP.md)');
     });
     $('#ob-guest').addEventListener('click', () => goToSlide(4));
 

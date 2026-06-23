@@ -366,11 +366,10 @@ const hashPasswordWithSalt = async (password, salt) => {
 };
 
 export const validatePassword = (password) => {
-    const digitCount = (password.match(/\d/g) || []).length;
-    if (password.length < 8) return 'Password must be at least 8 characters.';
+    const pwd = String(password || '');
+    const digitCount = (pwd.match(/\d/g) || []).length;
+    if (pwd.length < 6) return 'Password must be at least 6 characters.';
     if (digitCount < 2) return 'Password must include at least 2 numbers.';
-    if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) return 'Use uppercase and lowercase letters.';
-    if (!/[!@#$%^&*]/.test(password)) return 'Include at least one special character (!@#$%^&*).';
     return '';
 };
 
@@ -385,22 +384,20 @@ export const registerAccount = async ({ name, email, password }) => {
     if (!cleanEmail) {
         return { ok: false, message: 'Enter a valid email address.' };
     }
-    const nameClean = String(name || '').trim().slice(0, 50);
-    if (!nameClean) {
-        return { ok: false, message: 'Please enter your name.' };
-    }
     const passwordError = validatePassword(password);
     if (passwordError) return { ok: false, message: passwordError };
 
     const store = getStore();
     if (store.account.credentialsByEmail[cleanEmail]) {
-        return { ok: false, message: 'This email already has one password saved. Sign in or reset it.' };
+        return { ok: false, message: 'This email already has an account — please Log In.' };
     }
 
     const salt = generateSalt();
     const hash = await hashPasswordWithSalt(password, salt);
+    const nameClean = String(name || '').trim().slice(0, 50);
 
-    store.user = { ...store.user, name: nameClean, email: cleanEmail };
+    store.user = { ...store.user, email: cleanEmail };
+    if (nameClean) store.user.name = nameClean;
     store.account.credentialsByEmail[cleanEmail] = {
         passwordHash: hash,
         salt: salt,
@@ -410,6 +407,21 @@ export const registerAccount = async ({ name, email, password }) => {
     store.account.passwordHash = hash;
     store.account.salt = salt;
     store.account.passwordUpdatedAt = new Date().toISOString();
+    saveStore(store);
+    return { ok: true };
+};
+
+// Verify an email + password against the locally-stored account.
+export const loginAccount = async ({ email, password }) => {
+    const cleanEmail = validateEmail(email);
+    if (!cleanEmail) return { ok: false, message: 'Enter a valid email address.' };
+    const store = getStore();
+    const cred = store.account.credentialsByEmail[cleanEmail];
+    if (!cred) return { ok: false, message: 'No account found for this email — create one first.' };
+    const hash = await hashPasswordWithSalt(password, cred.salt);
+    if (hash !== cred.passwordHash) return { ok: false, message: 'Incorrect password. Please try again.' };
+    cred.lastAccessedAt = new Date().toISOString();
+    store.user = { ...store.user, email: cleanEmail };
     saveStore(store);
     return { ok: true };
 };
