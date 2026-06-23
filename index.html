@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="description" content="Menti: your private vault for habit growth. Secure, encrypted, and designed to bloom.">
+    <meta name="theme-color" content="#FF4D6D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Menti">
+
+    <title>Menti — Habit Tracker</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="src/assets/icon-192.png">
+    <link rel="apple-touch-icon" href="src/assets/icon-192.png">
+
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/components.css">
+</head>
+<body data-theme="energy">
+    <div id="app-container">
+        <div id="theme-decor" aria-hidden="true"></div>
+
+        <!-- ============ ONBOARDING / SETUP ============ -->
+        <section id="setup-view" class="view active onboarding" aria-label="Welcome">
+            <button type="button" id="ob-skip" class="ob-skip">Skip</button>
+
+            <div class="ob-stage">
+                <!-- Slide 0 -->
+                <div class="ob-slide active" data-slide="0">
+                    <div class="ob-illu ob-illu-grad">🌱</div>
+                    <h1 class="ob-title">Track your <span>growth</span></h1>
+                    <p class="ob-sub">Build powerful habits, stay consistent, and achieve your goals with focused intentionality.</p>
+                </div>
+                <!-- Slide 1 -->
+                <div class="ob-slide" data-slide="1">
+                    <div class="ob-illu ob-illu-grad">📊</div>
+                    <h1 class="ob-title">See progress <span>clearly</span></h1>
+                    <p class="ob-sub">Vibrant cards and live analytics keep you motivated and focused on your daily goals.</p>
+                </div>
+                <!-- Slide 2 -->
+                <div class="ob-slide" data-slide="2">
+                    <div class="ob-illu ob-illu-grad">🔥</div>
+                    <h1 class="ob-title">Build lasting <span>habits</span></h1>
+                    <p class="ob-sub">Track streaks across days and weeks — and never break the chain.</p>
+                </div>
+                <!-- Slide 3: account (create / log in / google / guest) -->
+                <div class="ob-slide" data-slide="3">
+                    <h1 class="ob-title">Save your <span>progress</span></h1>
+                    <p class="ob-sub">Create an account to sync across all your devices — or continue as a guest.</p>
+                    <div class="ob-auth">
+                        <input type="email" id="ob-email" class="intro-input" placeholder="Email" autocomplete="email">
+                        <input type="password" id="ob-password" class="intro-input" placeholder="Password (6+ characters)" autocomplete="current-password">
+                        <button type="button" id="ob-create" class="btn btn-primary">Create Account</button>
+                        <button type="button" id="ob-login" class="btn btn-secondary">Log In</button>
+                        <button type="button" id="ob-google" class="btn btn-google">
+                            <span class="g-mark">G</span> Continue with Google
+                        </button>
+                        <p id="ob-auth-note" class="security-note" role="status" aria-live="polite"></p>
+                        <button type="button" id="ob-guest" class="ob-guest-link">Continue as guest →</button>
+                    </div>
+                </div>
+
+                <!-- Slide 4: name + gender -->
+                <div class="ob-slide" data-slide="4">
+                    <h1 class="ob-title">Make it <span>yours</span></h1>
+                    <p class="ob-sub">Tell us your name to personalise Menti.</p>
+                    <input type="text" id="setup-name" class="intro-input" placeholder="What should we call you?" maxlength="50" aria-label="Your name" autocomplete="name">
+                    <div class="gender-cards" role="group" aria-label="Choose your style">
+                        <button type="button" class="gender-card" data-gender="male" data-avatar="wise">
+                            <div class="gc-illu"></div>
+                            <strong>Mr.</strong>
+                        </button>
+                        <button type="button" class="gender-card" data-gender="female" data-avatar="elder">
+                            <div class="gc-illu"></div>
+                            <strong>Ms.</strong>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 5: choose mentor (shown after gender) -->
+                <div class="ob-slide" data-slide="5">
+                    <h1 class="ob-title">Choose your <span>mentor</span></h1>
+                    <p class="ob-sub">Pick a guide to keep you accountable. You can switch anytime.</p>
+                    <div id="ob-companions" class="ob-companions" role="group" aria-label="Choose a mentor"></div>
+                </div>
+            </div>
+
+            <div class="ob-dots" id="ob-dots" aria-hidden="true"></div>
+            <button type="button" id="ob-next" class="water-btn">Get Started</button>
+        </section>
+
+        <!-- ============ MAIN APP HEADER ============ -->
+        <header id="app-header" class="app-header" role="banner" hidden>
+            <div class="brand">
+                <div class="brand-logo">🌱</div>
+                <div class="brand-text">
+                    <strong id="hello-line">Menti</strong>
+                    <small>DAILY INTENTIONS <span class="sync-badge">CLOUD SYNC</span></small>
+                </div>
+            </div>
+            <div class="points-badge" id="points-display" aria-label="Points and level"></div>
+        </header>
+
+        <!-- ============ SCROLLABLE CONTENT ============ -->
+        <main id="main-content" role="main">
+
+            <!-- DASHBOARD / INTENTIONS -->
+            <div id="dashboard-view" class="view" aria-label="Daily intentions">
+
+                <!-- Companion -->
+                <section class="card companion-card">
+                    <span class="card-eyebrow companion-eyebrow">COMPANION</span>
+                    <div class="companion-top">
+                        <div class="companion-id">
+                            <div class="companion-avatar" id="companion-avatar" role="img" aria-label="Companion"></div>
+                            <span id="companion-name">Buddy</span>
+                        </div>
+                        <div class="speech-bubble" id="companion-advice" aria-live="polite"></div>
+                    </div>
+                    <button type="button" id="ai-coach-btn" class="ai-coach-btn">💬 Coach me</button>
+                    <p class="picker-label">SUMMON COMPANION CHARACTER:</p>
+                    <div class="companion-picker" id="companion-picker" role="group" aria-label="Choose companion"></div>
+                </section>
+
+                <!-- Today's Focus -->
+                <section class="card focus-card">
+                    <div class="focus-head">
+                        <span class="focus-title">TODAY'S FOCUS</span>
+                        <span class="focus-count" id="focus-count">🎯 0 / 0 Done</span>
+                    </div>
+                    <div class="focus-body">
+                        <p class="focus-text" id="focus-text">Select a habit below to mark it as completed.</p>
+                        <button type="button" id="quick-ace-btn" class="quick-ace-btn">QUICK ACE</button>
+                    </div>
+                </section>
+
+                <!-- Track Your Progress -->
+                <section class="card progress-card">
+                    <span class="card-eyebrow">TRACK YOUR PROGRESS</span>
+                    <div class="progress-row">
+                        <div class="progress-ring" id="progress-ring"><span id="progress-pct">0%</span></div>
+                        <div class="progress-info" id="progress-info"></div>
+                    </div>
+                </section>
+
+                <!-- Weekly Progress Ribbon -->
+                <section class="card ribbon-card">
+                    <span class="card-eyebrow">WEEKLY PROGRESS</span>
+                    <div id="calendar-header" class="calendar-strip"></div>
+                </section>
+
+                <!-- Daily Habits -->
+                <h2 class="section-head">Daily Habits</h2>
+                <div id="daily-grid" class="habit-list"></div>
+
+                <!-- Weekly Habits -->
+                <h2 class="section-head">Weekly Habits</h2>
+                <div id="weekly-grid" class="habit-list"></div>
+
+                <!-- Add -->
+                <button type="button" id="add-card-btn" class="plant-new">
+                    <span class="plant-plus">+</span>
+                    <span class="plant-text">
+                        <strong>Plant New Intentions</strong>
+                        <small>Expand your garden of growth</small>
+                    </span>
+                </button>
+            </div>
+
+            <!-- ANALYTICS / STATS -->
+            <div id="stats-view" class="view" aria-label="Analytics">
+                <h2 class="page-title">Analytics</h2>
+                <div class="stat-tiles" id="stat-tiles"></div>
+
+                <h3 class="section-head">Completion Calendar</h3>
+                <section class="card calendar-card">
+                    <div class="cal-head">
+                        <button type="button" id="cal-prev" class="cal-nav" aria-label="Previous month">‹</button>
+                        <span id="cal-month"></span>
+                        <button type="button" id="cal-next" class="cal-nav" aria-label="Next month">›</button>
+                    </div>
+                    <div class="cal-grid" id="cal-grid"></div>
+                    <div class="cal-legend"><span>Less</span><i class="lvl-0"></i><i class="lvl-1"></i><i class="lvl-2"></i><i class="lvl-3"></i><i class="lvl-4"></i><span>More</span></div>
+                </section>
+
+                <h3 class="section-head">Achievements</h3>
+                <div id="badge-grid" class="badge-grid"></div>
+                <h3 class="section-head">Habit Breakdown</h3>
+                <div class="table-wrapper">
+                    <table id="stats-table">
+                        <thead>
+                            <tr><th>Habit</th><th>Type</th><th>Streak</th><th>Best</th><th>Total</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIP -->
+            <div id="vip-view" class="view" aria-label="Menti VIP">
+                <h2 class="page-title">Menti VIP</h2>
+                <div id="vip-status" class="vip-message" role="status" aria-live="polite"></div>
+
+                <div class="plan-cards">
+                    <div class="plan-card" data-plan="monthly" role="button" tabindex="0">
+                        <div class="plan-badge">MONTHLY</div>
+                        <p class="plan-price">$4.99<span>/mo</span></p>
+                        <ul class="plan-features">
+                            <li>♾️ Unlimited habits</li>
+                            <li>🎨 Premium themes</li>
+                            <li>👑 VIP companions</li>
+                        </ul>
+                        <span class="plan-cta">Choose</span>
+                    </div>
+                    <div class="plan-card featured" data-plan="yearly" role="button" tabindex="0">
+                        <div class="plan-badge best">BEST VALUE</div>
+                        <p class="plan-price">$39.99<span>/yr</span></p>
+                        <p class="plan-savings">1 month free 🎁</p>
+                        <ul class="plan-features">
+                            <li>✓ Everything in Monthly</li>
+                            <li>🛡️ Streak insurance</li>
+                            <li>⭐ Weekly bonus points</li>
+                        </ul>
+                        <span class="plan-cta">Choose</span>
+                    </div>
+                </div>
+
+                <h3 class="section-head">Premium Features</h3>
+                <div id="vip-features" class="vip-features"></div>
+
+                <h3 class="section-head">Themes</h3>
+                <div id="theme-grid" class="theme-grid"></div>
+
+                <h3 class="section-head">Companions</h3>
+                <div id="avatar-grid" class="avatar-grid"></div>
+
+                <div id="vip-actions" class="vip-actions">
+                    <button type="button" id="claim-weekly-btn" class="btn btn-secondary">⭐ Claim Weekly Bonus</button>
+                    <button type="button" id="restore-purchase-btn" class="btn btn-secondary">↻ Restore Purchase</button>
+                </div>
+            </div>
+
+            <!-- REMINDERS -->
+            <div id="reminders-view" class="view" aria-label="Reminders">
+                <h2 class="page-title">Reminders</h2>
+                <section class="card">
+                    <p class="settings-description">Get gentle nudges before your habits are due, plus streak & milestone alerts.</p>
+                    <button type="button" id="enable-notifications-btn" class="btn btn-primary">Enable Notifications</button>
+                    <p id="notif-note" class="security-note" role="status" aria-live="polite"></p>
+                </section>
+                <h3 class="section-head">Scheduled</h3>
+                <div id="reminders-list" class="habit-list"></div>
+            </div>
+
+            <!-- PROFILE -->
+            <div id="profile-view" class="view" aria-label="Profile">
+                <h2 class="page-title">Profile</h2>
+                <section class="card profile-hero">
+                    <button type="button" id="profile-avatar" class="profile-avatar" aria-label="Change profile picture">
+                        <span class="avatar-edit">✎</span>
+                    </button>
+                    <button type="button" id="reset-logo-btn" class="btn btn-secondary btn-small">Reset to Companion</button>
+                </section>
+
+                <section class="card" id="cloud-card">
+                    <h3 class="section-head" style="margin-top:0">Cloud Sync</h3>
+                    <p class="settings-description" id="cloud-status">Sign in to back up and sync your habits across devices &amp; your phone.</p>
+
+                    <div id="cloud-signedout">
+                        <button type="button" id="cloud-google-btn" class="btn btn-google">
+                            <span class="g-mark">G</span> Continue with Google
+                        </button>
+                        <div class="oauth-divider"><span>or use email</span></div>
+                        <div class="form-group">
+                            <label for="cloud-email">Email</label>
+                            <input type="email" id="cloud-email" class="form-input" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="cloud-password">Password</label>
+                            <input type="password" id="cloud-password" class="form-input" placeholder="At least 6 characters" autocomplete="current-password">
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" id="cloud-signin-btn" class="btn btn-secondary">Sign In</button>
+                            <button type="button" id="cloud-signup-btn" class="btn btn-primary">Create Account</button>
+                        </div>
+                    </div>
+
+                    <div id="cloud-signedin" hidden>
+                        <p id="cloud-user-line" class="muted"></p>
+                        <button type="button" id="cloud-signout-btn" class="btn btn-secondary">Sign Out</button>
+                    </div>
+                </section>
+                <section class="card">
+                    <h3 class="section-head" style="margin-top:0">Account</h3>
+                    <div class="form-group">
+                        <label for="profile-name">Name</label>
+                        <input type="text" id="profile-name" class="form-input" maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-email">Email</label>
+                        <input type="email" id="profile-email" class="form-input" maxlength="100" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-password">New Password (optional)</label>
+                        <input type="password" id="profile-password" class="form-input" placeholder="Leave blank to keep current">
+                        <small class="password-hint">8+ chars, 2 numbers, upper & lower, 1 special (!@#$%^&*)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="promo-code">Promo Code</label>
+                        <div class="promo-row">
+                            <input type="text" id="promo-code" class="form-input" placeholder="Have a code?" autocomplete="off">
+                            <button type="button" id="redeem-promo-btn" class="btn btn-secondary btn-small">Redeem</button>
+                        </div>
+                        <p id="promo-note" class="security-note" role="status" aria-live="polite"></p>
+                    </div>
+                    <p id="security-note" class="security-note" role="status" aria-live="polite"></p>
+                    <button type="button" id="save-profile-btn" class="btn btn-primary">Save Changes</button>
+                </section>
+                <section class="card about-card">
+                    <h3 class="section-head" style="margin-top:0">About</h3>
+                    <p>Menti v2.0 — Professional Edition</p>
+                    <p class="muted">🔒 Your data is stored privately on this device.</p>
+                </section>
+            </div>
+        </main>
+
+        <!-- ============ BOTTOM NAV ============ -->
+        <nav id="app-nav" class="app-nav" role="navigation" aria-label="Main" hidden>
+            <button type="button" class="nav-btn active" data-target="dashboard-view"><span class="nav-icon">✅</span><span>INTENTIONS</span></button>
+            <button type="button" class="nav-btn" data-target="stats-view"><span class="nav-icon">🎖️</span><span>ANALYTICS</span></button>
+            <button type="button" class="nav-btn" data-target="vip-view"><span class="nav-icon">✨</span><span>MENTI VIP</span></button>
+            <button type="button" class="nav-btn" data-target="reminders-view"><span class="nav-icon">🔔</span><span>REMINDERS</span></button>
+            <button type="button" class="nav-btn" data-target="profile-view"><span class="nav-icon">⚙️</span><span>PROFILE</span></button>
+        </nav>
+
+        <!-- ============ ADD HABIT MODAL ============ -->
+        <div id="add-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+            <div class="modal-content">
+                <h2 id="add-modal-title">New Habit</h2>
+                <div id="template-strip" class="template-strip"></div>
+                <div class="ai-suggest-row">
+                    <span class="suggest-hint">Not sure? Try an idea:</span>
+                    <button type="button" id="ai-suggest-btn" class="btn btn-secondary btn-small">💡 Suggest an idea</button>
+                </div>
+                <form id="add-habit-form" novalidate>
+                    <div class="form-group">
+                        <label for="habit-title">Habit Name *</label>
+                        <input type="text" id="habit-title" class="form-input" required maxlength="50" placeholder="e.g., Morning Meditation">
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-desc">Description</label>
+                        <input type="text" id="habit-desc" class="form-input" maxlength="200" placeholder="Building consistent routines...">
+                    </div>
+                    <div class="form-group">
+                        <label>Frequency</label>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="habit-frequency" value="daily" checked><span>☀️ Daily</span></label>
+                            <label class="radio-label"><input type="radio" name="habit-frequency" value="weekly"><span>📅 Weekly</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-goal">Repeat Period (challenge length)</label>
+                        <select id="habit-goal" class="form-input">
+                            <option value="0">Ongoing (no end)</option>
+                            <option value="7">7-Day Kickstart</option>
+                            <option value="21">21-Day Challenge</option>
+                            <option value="30">30-Day Builder</option>
+                            <option value="66">66-Day Habit Lock-in</option>
+                            <option value="90">90-Day Transformation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="habit-type" value="build" checked><span>Build (do it)</span></label>
+                            <label class="radio-label"><input type="radio" name="habit-type" value="leave"><span>Leave (avoid it)</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-options">
+                            <label class="color-radio"><input type="radio" name="color" value="pink" checked><span style="background:var(--color-pink)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="coral"><span style="background:var(--color-coral)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="blue"><span style="background:var(--color-blue)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="mint"><span style="background:var(--color-mint)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="peach"><span style="background:var(--color-peach)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="purple"><span style="background:var(--color-purple)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="lemon"><span style="background:var(--color-lemon)"></span></label>
+                            <label class="color-radio"><input type="radio" name="color" value="sky"><span style="background:var(--color-sky)"></span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-time">Reminder Time (we'll remind you 1 hour before)</label>
+                        <input type="time" id="habit-time" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-icon">Icon</label>
+                        <input type="text" id="habit-icon" class="form-input" maxlength="10" placeholder="Auto-suggested emoji">
+                        <div id="emoji-suggestions" class="emoji-bank"></div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-add-btn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Plant It 🌱</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============ CHECKOUT ============ -->
+        <div id="checkout-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+            <div class="modal-content">
+                <h2 id="checkout-title">Secure Checkout</h2>
+                <div id="checkout-summary" class="checkout-summary"></div>
+                <div class="form-group">
+                    <label for="cc-num">Card Number</label>
+                    <input type="text" id="cc-num" class="form-input" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+                </div>
+                <div class="checkout-row">
+                    <div class="form-group">
+                        <label for="cc-exp">Expiry</label>
+                        <input type="text" id="cc-exp" class="form-input" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
+                    </div>
+                    <div class="form-group">
+                        <label for="cc-cvc">CVC</label>
+                        <input type="text" id="cc-cvc" class="form-input" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cc-name">Name on Card</label>
+                    <input type="text" id="cc-name" class="form-input" placeholder="Full name" autocomplete="cc-name">
+                </div>
+                <p id="checkout-note" class="checkout-secure">🔒 Demo checkout — no real charge is made.</p>
+                <div class="modal-actions">
+                    <button type="button" id="checkout-cancel" class="btn btn-secondary">Cancel</button>
+                    <button type="button" id="checkout-pay" class="btn btn-primary">Pay &amp; Activate</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ PROFILE IMAGE PICKER ============ -->
+        <div id="avatar-picker" class="modal" role="dialog" aria-modal="true" aria-labelledby="avatar-picker-title">
+            <div class="modal-content">
+                <h2 id="avatar-picker-title">Choose your picture</h2>
+                <div class="picker-tabs">
+                    <button type="button" class="ptab active" data-tab="avatars">Avatars</button>
+                    <button type="button" class="ptab" data-tab="emoji">Emoji</button>
+                    <button type="button" class="ptab" data-tab="upload">Upload</button>
+                </div>
+                <div id="ptab-avatars" class="ptab-panel"></div>
+                <div id="ptab-emoji" class="ptab-panel emoji-pick" hidden></div>
+                <div id="ptab-upload" class="ptab-panel" hidden>
+                    <label class="upload-box">
+                        <input type="file" id="photo-file" accept="image/*" hidden>
+                        <span>📷 Tap to upload a photo</span>
+                        <small>Stored privately on your device</small>
+                    </label>
+                </div>
+                <button type="button" id="avatar-picker-close" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+
+        <!-- ============ HABIT DETAIL / ANALYTICS ============ -->
+        <div id="detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <div class="modal-content detail-content">
+                <div class="detail-header">
+                    <div class="detail-icon" id="detail-icon" aria-hidden="true"></div>
+                    <div class="detail-headtext">
+                        <h2 id="detail-title">Habit</h2>
+                        <p id="detail-meta" class="detail-meta"></p>
+                    </div>
+                    <button type="button" id="detail-close" class="detail-close" aria-label="Close">✕</button>
+                </div>
+
+                <p id="detail-desc" class="detail-desc"></p>
+
+                <div class="detail-stats" id="detail-stats"></div>
+
+                <div id="detail-goal-wrap" class="detail-goal" hidden>
+                    <div class="detail-goal-head">
+                        <span id="detail-goal-title"></span>
+                        <span id="detail-goal-count"></span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="detail-goal-fill"></div></div>
+                </div>
+
+                <h3 class="section-head">Activity</h3>
+                <div class="detail-chart" id="detail-chart"></div>
+                <p id="detail-vip-note" class="detail-vip-note"></p>
+
+                <h3 class="section-head">This Week</h3>
+                <div class="calendar-strip" id="detail-week"></div>
+
+                <button type="button" id="detail-focus-btn" class="btn btn-secondary focus-launch">⏱️ Start Focus Timer</button>
+
+                <div class="detail-actions">
+                    <button type="button" id="detail-toggle" class="btn btn-primary">Mark Done Today</button>
+                    <button type="button" id="detail-delete" class="btn btn-secondary">Delete Habit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ CONGRATS OVERLAY ============ -->
+        <div id="congratulation-overlay" class="overlay" role="alertdialog" aria-labelledby="congrats-title">
+            <div class="congratulation-box">
+                <div class="congrats-emoji">🎉</div>
+                <h2 id="congrats-title">30-Day Streak!</h2>
+                <p>This habit is becoming part of who you are. Beautiful growth!</p>
+                <button type="button" id="close-congrats-btn" class="btn btn-primary">Continue</button>
+            </div>
+        </div>
+        <div id="confetti-container" aria-hidden="true"></div>
+        <div id="cheer-toast" class="cheer-toast" aria-hidden="true"></div>
+
+        <!-- ============ FOCUS TIMER (VIP) ============ -->
+        <div id="focus-overlay" class="overlay" role="dialog" aria-modal="true" aria-label="Focus timer">
+            <div class="focus-box">
+                <p class="focus-eyebrow">FOCUS SESSION</p>
+                <h3 id="focus-habit" class="focus-habit">Habit</h3>
+                <div id="focus-ring" class="focus-ring"><span id="focus-time">25:00</span></div>
+                <div id="focus-durations" class="focus-durations">
+                    <button type="button" data-min="5">5m</button>
+                    <button type="button" data-min="15">15m</button>
+                    <button type="button" data-min="25" class="sel">25m</button>
+                </div>
+                <div class="focus-actions">
+                    <button type="button" id="focus-start" class="btn btn-primary">Start</button>
+                    <button type="button" id="focus-close" class="btn btn-secondary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

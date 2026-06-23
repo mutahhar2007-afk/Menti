@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Local tooling / generated
+tools/cloudflared.exe
+tools/link.html
+menti-web.zip
+
+# Claude local settings
+.claude/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+{
+  "name": "Menti — Habit Tracker",
+  "short_name": "Menti",
+  "description": "Build lasting habits with streaks, a completion calendar, a personal coach, rewards and beautiful themes.",
+  "id": "/index.html",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FCFBFF",
+  "theme_color": "#FF4D6D",
+  "lang": "en",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "src/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "health", "lifestyle"],
+  "shortcuts": [
+    {
+      "name": "Add Habit",
+      "short_name": "Add",
+      "description": "Quickly add a new habit",
+      "url": "/index.html?action=add",
+      "icons": [{ "src": "src/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="helixGrad" x1="20%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#2D3A30" />
+      <stop offset="40%" stop-color="#ADC9DC" />
+      <stop offset="70%" stop-color="#F5ECAB" />
+      <stop offset="100%" stop-color="#D37E6A" />
+    </linearGradient>
+  </defs>
+  
+  <path d="M 30 85 C 90 85, 90 50, 50 50 C 10 50, 10 25, 50 25 L 50 15" 
+        fill="none" 
+        stroke="url(#helixGrad)" 
+        stroke-width="10" 
+        stroke-linecap="round" />
+        
+  <polygon points="35,25 50,5 65,25" fill="#D37E6A" />
+</svg>
