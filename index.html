@@ -52,7 +52,8 @@
                     <p class="ob-sub">Create an account to sync across all your devices — or continue as a guest.</p>
                     <div class="ob-auth">
                         <input type="email" id="ob-email" class="intro-input" placeholder="Email" autocomplete="email">
-                        <input type="password" id="ob-password" class="intro-input" placeholder="Password (6+ chars, include 2 numbers)" autocomplete="new-password">
+                        <input type="password" id="ob-password" class="intro-input" placeholder="Password" autocomplete="new-password">
+                        <small class="field-hint">At least 6 characters and 2 numbers — e.g. garden12</small>
                         <button type="button" id="ob-create" class="btn btn-primary">Create Account</button>
                         <button type="button" id="ob-login" class="btn btn-secondary">Log In</button>
                         <button type="button" id="ob-google" class="btn btn-google">
@@ -101,6 +102,7 @@
                 <div class="ob-auth">
                     <input type="email" id="login-email" class="intro-input" placeholder="Email" autocomplete="email">
                     <input type="password" id="login-password" class="intro-input" placeholder="Password" autocomplete="current-password">
+                    <small class="field-hint">At least 6 characters and 2 numbers</small>
                     <button type="button" id="login-btn" class="btn btn-primary">Log In</button>
                     <button type="button" id="login-create-btn" class="btn btn-secondary">Create Account</button>
                     <button type="button" id="login-google-btn" class="btn btn-google"><span class="g-mark">G</span> Continue with Google</button>
@@ -551,8 +553,12 @@
     </script>
     <script>
         if ('serviceWorker' in navigator) {
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (refreshing) return; refreshing = true; window.location.reload();
+            });
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed:', err));
+                navigator.serviceWorker.register('sw.js').then(reg => reg.update()).catch(err => console.warn('SW registration failed:', err));
             });
         }
     </script>

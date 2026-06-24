@@ -337,3 +337,6 @@ body[data-theme="midnight-elite"] #theme-decor::after { background-image: url('.
 .login-logo { width: 58px; height: 58px; padding: 12px; margin-bottom: 14px; }
 .login-card .ob-title { font-size: 1.9rem; }
 .login-card .ob-auth { margin-top: 16px; }
+
+/* field hint under inputs */
+.field-hint { display: block; width: 100%; text-align: left; font-size: .72rem; color: var(--text-secondary); margin: -4px 2px 4px; }

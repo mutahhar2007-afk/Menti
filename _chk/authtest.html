@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset=utf8></head><body><pre id="out">running...</pre>
+<script type="module">
+import { registerAccount, loginAccount, validatePassword } from '../src/js/store.js';
+const out = [];
+try {
+  out.push('crypto.subtle: ' + (typeof crypto !== 'undefined' && !!crypto.subtle));
+  out.push('validate(garden12): ' + JSON.stringify(validatePassword('garden12')));
+  const r = await registerAccount({ email: 'tester@menti.com', password: 'garden12' });
+  out.push('register: ' + JSON.stringify(r));
+  const l = await loginAccount({ email: 'tester@menti.com', password: 'garden12' });
+  out.push('login: ' + JSON.stringify(l));
+} catch (e) {
+  out.push('THREW: ' + (e && e.message));
+}
+document.getElementById('out').textContent = out.join('\n');
+</script></body></html>
