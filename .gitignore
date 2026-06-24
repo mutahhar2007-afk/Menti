@@ -13,3 +13,6 @@ menti-web.zip
 *.log
 .DS_Store
 Thumbs.db
+
+# test/preview artifacts
+_chk/
