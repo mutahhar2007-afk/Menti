@@ -92,6 +92,24 @@
             <button type="button" id="ob-next" class="water-btn">Get Started</button>
         </section>
 
+        <!-- ============ LOGIN SCREEN (after logout) ============ -->
+        <section id="login-view" class="view login-screen" aria-label="Sign in">
+            <div class="login-card">
+                <div class="brand-logo login-logo"></div>
+                <h1 class="ob-title">Welcome <span>back</span></h1>
+                <p class="ob-sub">Log in to continue — or keep going as a guest.</p>
+                <div class="ob-auth">
+                    <input type="email" id="login-email" class="intro-input" placeholder="Email" autocomplete="email">
+                    <input type="password" id="login-password" class="intro-input" placeholder="Password" autocomplete="current-password">
+                    <button type="button" id="login-btn" class="btn btn-primary">Log In</button>
+                    <button type="button" id="login-create-btn" class="btn btn-secondary">Create Account</button>
+                    <button type="button" id="login-google-btn" class="btn btn-google"><span class="g-mark">G</span> Continue with Google</button>
+                    <p id="login-note" class="security-note" role="status" aria-live="polite"></p>
+                    <button type="button" id="login-guest-btn" class="ob-guest-link">Continue as guest →</button>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ MAIN APP HEADER ============ -->
         <header id="app-header" class="app-header" role="banner" hidden>
             <div class="brand">
@@ -324,6 +342,8 @@
                     <p>Menti v2.0 — Professional Edition</p>
                     <p class="muted">🔒 Your data is stored privately on this device.</p>
                 </section>
+
+                <button type="button" id="logout-btn" class="btn btn-logout">Log Out</button>
             </div>
         </main>
 

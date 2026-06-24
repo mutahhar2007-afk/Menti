@@ -329,3 +329,11 @@ body[data-theme="midnight-elite"] #theme-decor::after { background-image: url('.
 .btn-google .g-mark { font-weight: 800; color: #4285F4; font-family: Arial, sans-serif; }
 .ob-guest-link { background: none; border: none; color: var(--text-secondary); font-weight: 700; font-size: .88rem; cursor: pointer; padding: 8px; margin-top: 2px; }
 .ob-guest-link:hover { color: var(--accent); }
+
+/* login screen (shown after logout) */
+.login-screen { display: none; }
+.view.login-screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 30px 26px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; }
+.login-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.login-logo { width: 58px; height: 58px; padding: 12px; margin-bottom: 14px; }
+.login-card .ob-title { font-size: 1.9rem; }
+.login-card .ob-auth { margin-top: 16px; }

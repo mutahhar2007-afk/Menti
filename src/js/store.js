@@ -9,7 +9,8 @@ const DEFAULT_STORE = {
         avatar: 'buddy',
         logoMode: 'buddy',
         photo: '',
-        setupComplete: false
+        setupComplete: false,
+        signedOut: false
     },
     account: {
         passwordHash: '',
@@ -421,9 +422,24 @@ export const loginAccount = async ({ email, password }) => {
     const hash = await hashPasswordWithSalt(password, cred.salt);
     if (hash !== cred.passwordHash) return { ok: false, message: 'Incorrect password. Please try again.' };
     cred.lastAccessedAt = new Date().toISOString();
-    store.user = { ...store.user, email: cleanEmail };
+    store.user = { ...store.user, email: cleanEmail, signedOut: false };
     saveStore(store);
     return { ok: true };
+};
+
+// Sign out of the current session and show the login screen again.
+// Keeps saved habits + account credentials so the user can log back in.
+export const logout = () => {
+    const store = getStore();
+    store.user = { ...store.user, email: '', signedOut: true };
+    saveStore(store);
+};
+
+// Resume the app after the login screen (login success or "continue as guest").
+export const resumeSession = () => {
+    const store = getStore();
+    store.user = { ...store.user, signedOut: false };
+    saveStore(store);
 };
 
 export const addHabit = (habitParams) => {

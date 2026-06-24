@@ -21,7 +21,7 @@ import {
     redeemPromoCode,
     dayPassRemaining
 } from './store.js';
-import { replaceStore, loginAccount } from './store.js';
+import { replaceStore, loginAccount, logout, resumeSession } from './store.js';
 import { updatePointsAndLevel, BADGES, pointsPerCompletion } from './gamification.js';
 import { createHabitCard } from './components/HabitCard.js';
 import { createCalendarHeader } from './components/CalendarHeader.js';
@@ -94,6 +94,7 @@ const suggestEmoji = (text) => {
 document.addEventListener('DOMContentLoaded', () => {
     bindNavigation();
     bindSetup();
+    bindLogin();
     bindHabitModal();
     bindDashboard();
     bindVip();
@@ -230,9 +231,51 @@ function showView(target) {
 }
 
 function showChrome(visible) {
+    $('#login-view').classList.remove('active');
     $('#app-header').hidden = !visible;
     $('#app-nav').hidden = !visible;
     $('#setup-view').classList.toggle('active', !visible);
+}
+
+function showLogin() {
+    $('#app-header').hidden = true;
+    $('#app-nav').hidden = true;
+    $('#setup-view').classList.remove('active');
+    $$('#main-content .view').forEach(v => v.classList.remove('active'));
+    $('#login-view').classList.add('active');
+}
+
+/* ----------------------------------------------------------------- login screen (after logout) */
+function bindLogin() {
+    const note = (m) => { const el = $('#login-note'); if (el) el.textContent = m; };
+    const enterApp = () => { resumeSession(); $('#login-password').value = ''; note(''); showView('dashboard-view'); renderApp(); };
+
+    $('#login-btn').addEventListener('click', async () => {
+        const email = sanitizeInput($('#login-email').value, 100);
+        const password = $('#login-password').value;
+        if (!email || !password) { note('Enter your email and password.'); return; }
+        note('Signing in…');
+        const r = await loginAccount({ email, password });
+        if (!r.ok) { note('✗ ' + r.message); return; }
+        enterApp();
+    });
+
+    $('#login-create-btn').addEventListener('click', async () => {
+        const email = sanitizeInput($('#login-email').value, 100);
+        const password = $('#login-password').value;
+        note('Creating account…');
+        const r = await registerAccount({ email, password });
+        if (!r.ok) { note('✗ ' + r.message); return; }
+        enterApp();
+    });
+
+    $('#login-google-btn').addEventListener('click', async () => {
+        note('Opening Google…');
+        const r = await signInWithGoogle();
+        if (!r.ok) note('✗ ' + r.message + ' (Google needs one-time setup — see GOOGLE-LOGIN-SETUP.md)');
+    });
+
+    $('#login-guest-btn').addEventListener('click', enterApp);
 }
 
 /* ----------------------------------------------------------------- onboarding */
@@ -247,7 +290,7 @@ function injectArt() {
     set('.ob-slide[data-slide="2"] .ob-illu', ART_HABITS);
     set('.gender-card[data-gender="male"] .gc-illu', AVATAR_BOY);
     set('.gender-card[data-gender="female"] .gc-illu', AVATAR_GIRL);
-    set('.brand-logo', BRAND_MARK);
+    document.querySelectorAll('.brand-logo').forEach(el => { el.innerHTML = BRAND_MARK; });
     Object.keys(NAV_ICONS).forEach(t => set(`.nav-btn[data-target="${t}"] .nav-icon`, NAV_ICONS[t]));
 }
 
@@ -801,6 +844,14 @@ function bindProfile() {
         updateUser({ photo: '' });
         renderProfile();
     });
+
+    $('#logout-btn').addEventListener('click', async () => {
+        if (!confirm('Log out of Menti? Your saved habits stay safe on this device.')) return;
+        try { await signOut(); } catch (e) { /* cloud sign-out best-effort */ }
+        cloudUser = null;
+        logout();
+        renderApp();
+    });
 }
 
 /* ----------------------------------------------------------------- FOCUS TIMER (VIP) */
@@ -889,6 +940,7 @@ function renderApp() {
 
     document.body.dataset.theme = store.settings.theme || 'garden';
 
+    if (store.user.signedOut) { showLogin(); return; }
     if (!store.user.setupComplete) { showChrome(false); return; }
     showChrome(true);
 

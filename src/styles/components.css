@@ -215,6 +215,8 @@ body[data-theme="midnight-elite"] .focus-card { background: linear-gradient(135d
 .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; box-shadow: 0 8px 18px rgba(247,107,138,.32); }
 .btn-secondary { background: var(--app-bg); color: var(--text-primary); border: 1.5px solid var(--nav-border); }
 .btn-small { width: auto; padding: 9px 16px; font-size: .8rem; }
+.btn-logout { width: 100%; background: var(--app-bg); color: #e5484d; border: 1.5px solid var(--nav-border); margin-top: 4px; margin-bottom: 8px; }
+.btn-logout:hover { border-color: #e5484d; }
 
 .form-group { margin-bottom: 14px; }
 .form-group label { display: block; font-size: .8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
